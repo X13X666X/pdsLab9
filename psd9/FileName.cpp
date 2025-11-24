@@ -21,6 +21,8 @@ struct Queue {
     bool empty() { return head == tail; }
 };
 
+// --------------------------------------------------------------
+
 int countRows(const string& filename) {
     ifstream fin(filename);
     int n = 0;
@@ -29,6 +31,8 @@ int countRows(const string& filename) {
         n++;
     return n;
 }
+
+// --------------------------------------------------------------
 
 void readMatrix(const string& filename, int n) {
     ifstream fin(filename);
@@ -39,17 +43,24 @@ void readMatrix(const string& filename, int n) {
         for (int j = 0; j < n; j++)
             fin >> adjMatrix[i][j];
     }
-
     fin.close();
 }
 
-void printQueueWithoutFront(Queue q) {
+// --------------------------------------------------------------
+// Створює рядок зі значеннями черги без першого елемента
+
+string queueToString(Queue q) {
     if (!q.empty()) q.pop();
+
+    string s = "";
     while (!q.empty()) {
-        cout << q.front() << " ";
+        s += to_string(q.front()) + " ";
         q.pop();
     }
+    return s;
 }
+
+// --------------------------------------------------------------
 
 void BFS(int start, int n) {
     Queue q;
@@ -63,9 +74,9 @@ void BFS(int start, int n) {
     }
 
     cout << "\n=== BFS Traversal Log ===\n\n";
-    cout << "+---------------+---------------+----------------------+\n";
-    cout << "|    Vertex     |   BFS Number  |        Queue         |\n";
-    cout << "+---------------+---------------+----------------------+\n";
+    cout << "+-----------+-------------+-----------------------------+\n";
+    cout << "|  Vertex   | BFS Number  |            Queue            |\n";
+    cout << "+-----------+-------------+-----------------------------+\n";
 
     visited[start] = true;
     bfs_num[start] = ++counterBFS;
@@ -75,13 +86,12 @@ void BFS(int start, int n) {
         int v = q.front();
         Queue temp = q;
 
-        cout << "| " << setw(13) << v
-            << " | " << setw(13) << bfs_num[v]
-            << " | ";
+        string queueStr = queueToString(temp);
 
-        printQueueWithoutFront(temp);
-
-        cout << string(22, ' ') << "|\n";
+        cout << "| " << setw(9) << v
+            << " | " << setw(11) << bfs_num[v]
+            << " | " << setw(28) << queueStr
+            << "|\n";
 
         q.pop();
 
@@ -94,8 +104,13 @@ void BFS(int start, int n) {
         }
     }
 
-    cout << "+---------------+---------------+----------------------+\n";
+    cout << "+-----------+-------------+-----------------------------+\n";
+
+    delete[] visited;
+    delete[] bfs_num;
 }
+
+// --------------------------------------------------------------
 
 int main() {
     string filename;
